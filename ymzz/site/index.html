@@ -34,12 +34,14 @@
 
 <header class="nav">
   <a class="brand" href="#top"><img src="favicon.svg" width="28" height="28" alt=""><span>湛箴<b>_</b>ymzz</span></a>
-  <a class="nav-guide" href="start.html" data-i18n="nav.start">從原始碼運行</a>
-  <a class="nav-guide" href="download.html" data-i18n="nav.download">下載</a>
-  <a class="nav-guide" href="#get" data-i18n="nav.get">取得</a>
-  <a class="nav-guide" href="#family" data-i18n="nav.family">家族產品</a>
-  <a class="nav-guide" href="https://github.com/Ya-MiC/ymzz" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
-  <a class="nav-guide" data-account-link hidden rel="noopener noreferrer" data-i18n="nav.account">帳戶登入</a>
+  <div class="links">
+    <a class="nav-guide" href="start.html" data-i18n="nav.start">從原始碼運行</a>
+    <a class="nav-guide" href="download.html" data-i18n="nav.download">下載</a>
+    <a class="nav-guide" href="#get" data-i18n="nav.get">取得</a>
+    <a class="nav-guide" href="#family" data-i18n="nav.family">家族產品</a>
+    <a class="nav-guide" href="https://github.com/Ya-MiC/ymzz" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
+    <a class="nav-guide" data-account-link hidden rel="noopener noreferrer" data-i18n="nav.account">帳戶登入</a>
+  </div>
   <div class="tools">
     <label class="chip sel"><svg class="i" aria-hidden="true"><use href="icons.svg#i-language"/></svg><span class="vh" data-i18n="ui.lang">語言</span>
       <select id="lang" aria-label="Language">
@@ -60,7 +62,7 @@
 </header>
 
 <main id="main">
-<section class="hero" id="top">
+<section class="hero" id="top" data-hero>
   <div class="panel markp">
     <img class="emblem" src="assets/icon-512.png" width="512" height="512" alt="湛箴_ymzz 產品圖標">
   </div>
@@ -77,7 +79,7 @@
   </div>
 </section>
 
-<section class="sec" id="status">
+<section class="sec" id="status" data-spy data-spy-from=".label">
   <div class="panel sec-head">
     <p class="label" data-i18n="status.k">現況（據實）</p>
     <h2 data-i18n="status.h">這是產品官網，不是已完成的跨平台安裝包商店</h2>
@@ -91,7 +93,7 @@
   </ul>
 </section>
 
-<section class="sec" id="get">
+<section class="sec" id="get" data-spy data-spy-from=".label">
   <div class="panel">
     <div class="sec-head">
       <p class="label" data-i18n="get.k">取得</p>
@@ -112,7 +114,7 @@
   </div>
 </section>
 
-<section class="sec" id="product">
+<section class="sec" id="product" data-spy data-spy-from=".label">
   <div class="panel">
     <div class="sec-head">
       <p class="label" data-i18n="product.k">產品</p>
@@ -128,7 +130,7 @@
   </div>
 </section>
 
-<section class="sec" id="tagging">
+<section class="sec" id="tagging" data-spy data-spy-from=".label">
   <div class="panel">
     <div class="sec-head">
       <p class="label" data-i18n="tagging.k">標籤面板</p>
@@ -145,7 +147,7 @@
   </div>
 </section>
 
-<section class="sec" id="plugins">
+<section class="sec" id="plugins" data-spy data-spy-from=".label">
   <div class="panel">
     <div class="sec-head">
       <p class="label" data-i18n="plugins.k">插件哲學</p>
@@ -155,7 +157,7 @@
   </div>
 </section>
 
-<section class="sec" id="platforms">
+<section class="sec" id="platforms" data-spy data-spy-from=".label">
   <div class="panel">
     <div class="sec-head">
       <p class="label" data-i18n="plat.k">平台</p>
@@ -197,7 +199,7 @@
   </div>
 </section>
 
-<section class="sec" id="family">
+<section class="sec" id="family" data-spy data-spy-from=".label">
   <div class="panel">
     <div class="sec-head">
       <p class="label" data-i18n="family.k">家族</p>
@@ -215,7 +217,7 @@
   </div>
 </section>
 
-<section class="sec" id="faq">
+<section class="sec" id="faq" data-spy data-spy-from=".label">
   <div class="panel">
     <div class="sec-head">
       <p class="label" data-i18n="faq.k">問題</p>
@@ -283,6 +285,7 @@
   <p class="small" data-i18n="foot.priv">本站無追蹤器、無第三方字體網路請求、無分析腳本。語言與主題偏好只在你選擇允許後保存於本機瀏覽器。</p>
   <p class="small" data-i18n="foot.legal">基於 DeepSeek Harness（MIT），非 DeepSeek 官方產品。產品圖標為作者提供的原作，放入倉庫不改授權為 MIT。</p>
 </footer>
+<nav class="sec-spy" id="secSpy" aria-label="頁面位置" data-i18n-aria="ui.secspy"><ol class="spy-list"></ol></nav>
 <script src="config.js"></script>
 <script src="app.js" defer></script>
 </body>

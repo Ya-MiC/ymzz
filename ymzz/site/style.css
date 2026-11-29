@@ -383,3 +383,146 @@ details[open] .collapse-body{grid-template-rows:1fr}
 .legal a{color:var(--ink)}
 .legal .en{border-block-start:1px solid var(--line-1);margin-block-start:var(--s7);padding-block-start:var(--s5)}
 .legal code{background:var(--panel);padding:.1em .35em;border-radius:.35em}
+
+/* ===== Loop editorial unify (Ya-MiC/ymzz-wenrun-design-skill references/loop-editorial.md) =====
+   Same visual system as the public ymzz-loop site (product@ed40e7e): sans-serif only,
+   one fluid size ladder, four numeric roles, warm ground under lighter cards,
+   shrinking nav capsule, bottom section-position capsule, line-separated FAQ.
+   Visual only: no copy, link, download or release logic changes. */
+:root{
+  --f-body:"Inter","Noto Sans TC","Noto Sans SC","Noto Sans KR","PingFang TC","Apple SD Gothic Neo","Malgun Gothic","Microsoft YaHei",system-ui,sans-serif;
+  --f-display:var(--f-body);          /* 無襯線：標題與正文同一種字 */
+  --t-xs:clamp(.75rem,.72rem + .1vw,.8125rem);
+  --t-sm:clamp(.875rem,.85rem + .12vw,.9375rem);
+  --t-base:clamp(1rem,.96rem + .2vw,1.0625rem);
+  --t-lg:clamp(1.125rem,1.05rem + .35vw,1.3125rem);
+  --t-xl:clamp(1.375rem,1.2rem + .8vw,1.75rem);
+  --t-2xl:clamp(1.75rem,1.4rem + 1.6vw,2.5rem);
+  --t-3xl:clamp(2.25rem,1.6rem + 3vw,4rem);
+  --t-4xl:clamp(2.75rem,1.8rem + 4.4vw,5.5rem);
+  --tr-display:-.02em;--tr-label:.08em;
+  --frame:clamp(.75rem,1.8vw,1.5rem);
+  --edge-x:clamp(1rem,3vw,2.5rem);
+  --R:clamp(1.6rem,2.55vw,2.25rem);
+  --pad-card:clamp(1.1rem,2.2vw,1.75rem);
+  --Ri:max(.9rem,calc(var(--R) - var(--pad-card)));
+  --content-w:min(72rem,calc(100vw - (2 * var(--edge-x))));
+  --le-ease:cubic-bezier(.22,1,.36,1);
+  --le-edge:color-mix(in srgb,var(--ink-1) 7%,transparent);
+  --num-hero:var(--t-2xl);--num-hero-wght:500;
+  --num-index:var(--t-xs);--num-index-wght:600;
+  --num-feat:tabular-nums lining-nums;
+}
+:lang(zh-Hant),:lang(zh-CN),:lang(ko){--tr-display:0;--tr-label:.02em}
+html[data-palette=cloud],html:not([data-palette]){--ground:#F1ECE0;--paper:var(--c-cloud-paper);--panel:color-mix(in srgb,#fff 70%,var(--c-cloud-paper))}
+html[data-palette=earth]{--ground:var(--c-earth-oat);--paper:#F1ECDC;--panel:color-mix(in srgb,#fff 62%,#F1ECDC)}
+html[data-theme=dark],html[data-theme=dark][data-palette=cloud],html[data-theme=dark][data-palette=wood]{
+  --ground:#2A241D;--paper:#352E25;--panel:#352E25;
+  --le-edge:rgba(230,225,213,.10);--num-hero-wght:400;--num-index-wght:500;
+}
+body{font-variant-numeric:var(--num-feat)}
+body *{font-variant-numeric:inherit}
+
+/* type: one sans family, weights carry hierarchy */
+.brand{font:600 var(--t-base)/1 var(--f-body);letter-spacing:-.01em}
+.headp h1,.subhero h1,.legal h1{font-family:var(--f-display);font-weight:600;letter-spacing:var(--tr-display)}
+.sec-head h2,.legal h2,h2{font-family:var(--f-display);font-weight:500;letter-spacing:var(--tr-display)}
+.fact dt,.fact h3,.family-card h3,h3{font-family:var(--f-body);font-weight:500}
+.pre-word,.foot .huge{font-family:var(--f-display);font-weight:600;letter-spacing:var(--tr-display)}
+html[data-theme=dark] .headp h1,html[data-theme=dark] .subhero h1,html[data-theme=dark] .legal h1,html[data-theme=dark] .pre-word,html[data-theme=dark] .foot .huge{font-weight:500}
+html[data-theme=dark] h2,html[data-theme=dark] h3{font-weight:400}
+.kicker,.label,.eyebrow{font-weight:600;letter-spacing:var(--tr-label);color:var(--ink-2)}
+
+/* numbers: one look per role */
+.fact .bn,.steps .n{font:var(--num-index-wght) var(--num-index)/1 var(--f-body);letter-spacing:.02em}
+.fact .bn{color:var(--ink-2)}
+.faq summary::after{font-family:var(--f-body)}
+
+/* surfaces: lighter cards on a warm ground, hairline edge instead of drop shadow */
+.panel,.fact,.steps li,.family-card{border-radius:var(--R);box-shadow:inset 0 0 0 1px var(--le-edge)}
+.fact,.steps li,.family-card{border-radius:var(--Ri)}
+.family-card:hover{box-shadow:inset 0 0 0 1px var(--le-edge),var(--sh)}
+
+/* 1. nav capsule: first-screen width → content width (ymzz-loop style.css:2974-3000, 3632-3680) */
+@property --nav-p{syntax:"<number>";inherits:true;initial-value:0}
+.nav{
+  --nav-p:0;
+  z-index:50;box-sizing:border-box;
+  inline-size:calc(var(--nav-hero-w,100%) - (var(--nav-p) * (var(--nav-hero-w,100%) - var(--content-w))));
+  max-inline-size:var(--nav-hero-w,100%);margin-inline:auto;
+  padding:.55rem clamp(.75rem,1.5vw,1.25rem);
+  border-radius:calc(1.1rem + (var(--nav-p) * 4rem));
+  --nav-alpha:calc(.78 - (var(--nav-p) * .28));
+  --nav-blur:calc(8px + (var(--nav-p) * 10px));
+  background:color-mix(in srgb,var(--panel) calc(var(--nav-alpha) * 100%),transparent);
+  backdrop-filter:blur(var(--nav-blur)) saturate(1.35);-webkit-backdrop-filter:blur(var(--nav-blur)) saturate(1.35);
+  box-shadow:0 .45rem 1.25rem -.55rem rgba(42,36,29,calc(.12 + var(--nav-p) * .12)),inset 0 0 0 1px color-mix(in srgb,var(--le-edge) 55%,transparent);
+  transition:width .55s var(--le-ease),border-radius .55s var(--le-ease),background .35s var(--le-ease),box-shadow .45s var(--le-ease),--nav-p .55s var(--le-ease);
+}
+.nav .links{display:flex;align-items:center;gap:var(--s1);min-inline-size:0}
+.nav-guide{font-weight:600;color:var(--ink-2)}
+.nav-guide:hover{color:var(--ink)}
+@media (max-width:52rem){
+  .nav{inline-size:auto;max-inline-size:none;border-radius:1.25rem;transition:none;flex-wrap:wrap;row-gap:0;--nav-alpha:.94}
+  .tools{inline-size:auto;margin-inline-start:auto}
+  /* one swipeable row instead of three wrapped rows */
+  .nav .links{order:3;flex:1 0 100%;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .nav .links::-webkit-scrollbar{display:none}
+  .nav .links .nav-guide{scroll-snap-align:start;white-space:nowrap;flex:none}
+}
+
+/* 2. reading progress: full-bleed 3px line, palette gradient (ymzz-loop style.css:1175-1192) */
+.readbar{inset-inline:0;z-index:80;block-size:3px;background:color-mix(in srgb,var(--ink-1) 6%,transparent)}
+.readbar>i{background:linear-gradient(90deg,var(--accent),var(--accent-warm),var(--accent-soft))}
+
+/* 3. bottom section-position capsule (ymzz-loop style.css:2350-2422, 3686-3762, 4193-4204) */
+.sec-spy{position:fixed;inset-inline:0;inset-block-end:0;z-index:40;display:flex;justify-content:center;
+  padding:.55rem .75rem max(.55rem,var(--safe-bottom));pointer-events:none;
+  --spy-glass:.55;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--ground) calc(var(--spy-glass) * 72%),transparent) 42%)}
+.spy-list{pointer-events:auto;list-style:none;margin:0;padding:.35rem .55rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem .15rem;
+  max-inline-size:min(46rem,96vw);border-radius:99rem;
+  background:color-mix(in srgb,var(--panel) calc((.58 + var(--spy-glass) * .32) * 100%),transparent);
+  backdrop-filter:blur(calc(.55rem + var(--spy-glass) * .65rem)) saturate(1.3);-webkit-backdrop-filter:blur(calc(.55rem + var(--spy-glass) * .65rem)) saturate(1.3);
+  box-shadow:0 .45rem 1.2rem -.55rem rgba(42,36,29,calc(.1 + var(--spy-glass) * .14)),inset 0 0 0 1px color-mix(in srgb,var(--le-edge) 48%,transparent)}
+.spy-list a{--spy-fill:0;position:relative;display:inline-flex;align-items:center;gap:.35rem;min-block-size:2.5rem;padding:.45rem .6rem;border-radius:99rem;
+  font:400 var(--t-xs)/1.2 var(--f-body);letter-spacing:.02em;text-decoration:none;
+  color:color-mix(in srgb,var(--ink-2) calc(100% - var(--spy-fill) * 35%),var(--ink));
+  background:color-mix(in srgb,var(--panel) calc(var(--spy-fill) * 62%),color-mix(in srgb,var(--accent-soft) calc(var(--spy-fill) * 28%),transparent));
+  transition:color .28s var(--le-ease),background .28s var(--le-ease),box-shadow .32s var(--le-ease)}
+.spy-list a i{display:block;inline-size:.35rem;block-size:.35rem;border-radius:50%;flex:none;
+  opacity:calc(.4 + var(--spy-fill) * .55);background:color-mix(in srgb,var(--ink-2) calc(100% - var(--spy-fill) * 100%),var(--accent-warm))}
+.spy-list a[aria-current]{color:var(--ink);
+  background:color-mix(in srgb,var(--panel) 58%,color-mix(in srgb,var(--accent-soft) 48%,transparent));
+  box-shadow:0 .25rem .85rem -.3rem color-mix(in srgb,var(--accent) 32%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--accent-soft) 60%,transparent)}
+.spy-list a[aria-current] i{background:var(--accent-warm);opacity:1;transform:scale(1.25);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-soft) 42%,transparent)}
+@media (max-width:40rem){
+  .spy-list a span{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .spy-list a{padding:.45rem}.spy-list a i{inline-size:.45rem;block-size:.45rem}
+}
+@media (pointer:coarse){.spy-list a{min-block-size:2.75rem}}
+body:has(.sec-spy) main{padding-block-end:3.5rem}
+.sec[data-spy]{scroll-margin-block-start:calc(var(--frame) + 5rem)}
+/* the storage-consent bar sits above the capsule while it is open */
+body:has(.consent) .sec-spy{visibility:hidden}
+
+/* 4. FAQ: line-separated rows, "+" turns 45° (ymzz-loop style.css:188-191) */
+.faq details{background:transparent;box-shadow:inset 0 -1px 0 var(--line-1);border-radius:0}
+.faq summary{min-block-size:3.5rem;padding-inline:0;font-weight:500}
+.faq summary::after{content:"+";font-weight:400;font-size:var(--t-xl);line-height:1;transition:transform .3s var(--le-ease)}
+.faq details[open] summary::after{content:"+";transform:rotate(45deg)}
+.faq .ans{padding-inline:0}
+
+@media (prefers-reduced-motion:reduce){
+  .nav{transition:none!important;--nav-p:1}
+  .sec-spy,.spy-list,.spy-list a,.faq summary::after{transition:none!important}
+  .spy-list a[aria-current] i{transform:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .spy-list{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg-2)}
+}
+@media print{.sec-spy{display:none}}
+/* content column after the first screen, like ymzz-loop (.sec at --content-w) */
+.sec{max-inline-size:var(--content-w);margin-inline:auto}
+/* the font shorthand above resets font-variant; restore the lining + tabular figures */
+.fact .bn,.steps .n,.brand,.spy-list a{font-variant-numeric:var(--num-feat)}

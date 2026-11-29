@@ -95,6 +95,7 @@
       const key = el.getAttribute("data-i18n-aria");
       if (key && dict[key] != null) el.setAttribute("aria-label", dict[key]);
     });
+    if (typeof spyRelabel === "function") spyRelabel();
   }
 
   async function loadLang(lang) {
@@ -154,6 +155,68 @@
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+  }
+
+
+  // Loop editorial chrome (wenrun references/loop-editorial.md, from ymzz-loop app.js:575-715).
+  // Nav capsule keeps the first-screen width, then eases to the content width
+  // over ~96px once the first screen has scrolled past. Reduced motion: content width, no easing.
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function navCapsule() {
+    const nav = document.querySelector(".nav");
+    const hero = document.querySelector("[data-hero], .hero, .subhero, main > section:first-child");
+    if (!nav || !hero) return;
+    let ticking = false, frozen = 0;
+    const measure = (resize) => {
+      if (!resize && window.scrollY > 8 && frozen) return;
+      const w = Math.round(hero.getBoundingClientRect().width);
+      if (w > 160) { frozen = w; nav.style.setProperty("--nav-hero-w", w + "px"); }
+    };
+    const apply = () => {
+      ticking = false; measure(false);
+      const hb = hero.getBoundingClientRect().bottom;
+      const p = reduceMotion ? 1 : hb > 0 ? 0 : Math.min(1, -hb / 96);
+      nav.style.setProperty("--nav-p", p.toFixed(4));
+      nav.classList.toggle("is-scrolled", p > 0.02);
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => { frozen = 0; measure(true); onScroll(); }, { passive: true });
+    apply();
+  }
+  // Bottom "where am I" capsule. Labels are the sections' own existing .label text,
+  // so no new copy is introduced; they follow the language switch via applyDict().
+  let spyRelabel = null;
+  function sectionSpy() {
+    const spy = document.getElementById("secSpy");
+    const secs = [...document.querySelectorAll("[data-spy]")];
+    if (!spy) return;
+    if (!secs.length || !("IntersectionObserver" in window)) { spy.hidden = true; return; }
+    const list = spy.querySelector("ol");
+    const labelOf = (s) => { const el = s.querySelector(s.getAttribute("data-spy-from") || ".label"); return el ? el.textContent.trim() : s.id; };
+    const links = secs.map((s) => {
+      const li = document.createElement("li"), a = document.createElement("a"), dot = document.createElement("i"), tx = document.createElement("span");
+      a.href = "#" + s.id; dot.setAttribute("aria-hidden", "true"); tx.textContent = labelOf(s);
+      a.append(dot, tx); li.append(a); list.append(li); return a;
+    });
+    spyRelabel = () => secs.forEach((s, i) => { links[i].lastChild.textContent = labelOf(s); });
+    const paint = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = Math.min(1, Math.max(0, window.scrollY / max));
+      links.forEach((a, i) => a.style.setProperty("--spy-fill", Math.min(1, Math.max(0, p * links.length - i)).toFixed(3)));
+      spy.style.setProperty("--spy-glass", (0.42 + p * 0.48).toFixed(3));
+    };
+    const setActive = (id) => links.forEach((a) => (a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    const ratios = new Map();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => ratios.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
+      let best = null, r = 0; ratios.forEach((v, k) => { if (v > r) { r = v; best = k; } });
+      if (best) setActive(best);
+    }, { rootMargin: "-28% 0px -45% 0px", threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
+    secs.forEach((s) => io.observe(s));
+    let t = false;
+    window.addEventListener("scroll", () => { if (!t) { t = true; requestAnimationFrame(() => { t = false; paint(); }); } }, { passive: true });
+    setActive(secs[0].id); paint();
   }
 
   let releaseRequest;
@@ -353,6 +416,8 @@
   mountConsentReset();
   hidePre();
   readbar();
+  navCapsule();
+  sectionSpy();
   // No automatic third-party request: one explicit user-triggered check, with an off switch.
   const download=document.getElementById("download");
   if(download){

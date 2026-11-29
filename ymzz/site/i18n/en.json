@@ -123,6 +123,7 @@
   "family.zhanzhen.h": "Older integration repo ymzz-zhanzhen",
   "family.zhanzhen.p": "The existing framework is kept. It is not deleted and is not this new release.",
   "ui.readbar": "Reading progress",
+  "ui.secspy": "Page position",
   "doc.title": "湛箴_ymzz — a local-first agent by 晏銘湛箴",
   "start.doc.title": "Run 湛箴_ymzz from source",
   "family.doc.title": "Family products · 湛箴_ymzz",
