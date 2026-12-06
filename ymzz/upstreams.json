@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fetchedAt": "2026-12-05T03:30:44.933Z",
+  "fetchedAt": "2026-12-06T03:07:49.543Z",
   "note": "Version records only. No artifact is downloaded or bundled by this workflow; installers require the Tauri shell and the release acceptance gate.",
   "upstreams": [
     {
@@ -8,12 +8,12 @@
       "role": "DSH runtime (MIT, unmodified)",
       "status": "ok",
       "kind": "commit",
-      "tag": "commit 841f76d3c519",
-      "name": "Merge pull request #9462 from deepseek-harness/worktree-release-dsh-0.2.3-alpha.3",
-      "url": "https://github.com/deepseek-ai/deepseek-harness/commit/841f76d3c51966375ebed9b25512ebce4ac02079",
+      "tag": "commit da0d9842537f",
+      "name": "Merge pull request #9900 from deepseek-harness/worktree-release-dsh-0.2.3-alpha.4",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/commit/da0d9842537f4ce472691d53ad9467eaa5a0b0a8",
       "prerelease": false,
       "draft": false,
-      "publishedAt": "2026-11-28T11:40:37Z"
+      "publishedAt": "2026-12-05T12:54:56Z"
     },
     {
       "repo": "chuspeeism/dashi-taskboard",
@@ -32,12 +32,12 @@
       "role": "T3 Code (MIT, planned bundle)",
       "status": "ok",
       "kind": "release",
-      "tag": "v0.1.13",
-      "name": "T3 Code v0.1.13",
-      "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.13",
+      "tag": "v0.1.14",
+      "name": "T3 Code v0.1.14",
+      "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.14",
       "prerelease": false,
       "draft": false,
-      "publishedAt": "2026-11-26T19:32:24Z"
+      "publishedAt": "2026-12-05T20:33:28Z"
     }
   ]
 }
