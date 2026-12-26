@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fetchedAt": "2026-12-25T02:20:42.402Z",
+  "fetchedAt": "2026-12-26T02:09:51.471Z",
   "note": "Version records only. No artifact is downloaded or bundled by this workflow; installers require the Tauri shell and the release acceptance gate.",
   "upstreams": [
     {
@@ -32,12 +32,12 @@
       "role": "T3 Code (MIT, planned bundle)",
       "status": "ok",
       "kind": "release",
-      "tag": "v0.1.17",
-      "name": "T3 Code v0.1.17",
-      "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.17",
+      "tag": "v0.1.18",
+      "name": "T3 Code v0.1.18",
+      "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18",
       "prerelease": false,
       "draft": false,
-      "publishedAt": "2026-12-19T03:06:50Z"
+      "publishedAt": "2026-12-26T00:39:33Z"
     }
   ]
 }
