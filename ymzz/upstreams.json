@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fetchedAt": "2026-12-31T02:23:09.491Z",
+  "fetchedAt": "2027-01-01T02:35:08.517Z",
   "note": "Version records only. No artifact is downloaded or bundled by this workflow; installers require the Tauri shell and the release acceptance gate.",
   "upstreams": [
     {
