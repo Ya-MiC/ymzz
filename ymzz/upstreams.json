@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fetchedAt": "2027-01-01T02:35:08.517Z",
+  "fetchedAt": "2027-01-02T02:33:25.113Z",
   "note": "Version records only. No artifact is downloaded or bundled by this workflow; installers require the Tauri shell and the release acceptance gate.",
   "upstreams": [
     {
@@ -8,12 +8,12 @@
       "role": "DSH runtime (MIT, unmodified)",
       "status": "ok",
       "kind": "commit",
-      "tag": "commit c66d0951286d",
-      "name": "Merge pull request #11485 from deepseek-harness/worktree-release-vendor-0.4.1-alpha.1",
-      "url": "https://github.com/deepseek-ai/deepseek-harness/commit/c66d0951286d8351e85186dc50d660ae2703ba4c",
+      "tag": "commit 361c7c02f1cd",
+      "name": "Merge pull request #11653 from deepseek-harness/worktree-release-vendor-0.4.1-alpha.2",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/commit/361c7c02f1cdfd9afb63042cbbdf7f909d127754",
       "prerelease": false,
       "draft": false,
-      "publishedAt": "2026-12-29T12:29:57Z"
+      "publishedAt": "2027-01-01T09:17:34Z"
     },
     {
       "repo": "chuspeeism/dashi-taskboard",
